@@ -94,9 +94,10 @@ const SEM={1:['Completo A'],2:['Completo A','Completo B'],3:['Completo A','Compl
 const ENCASA=['Sentarte y pararte de una silla','Empujes contra la pared o la mesa','Remo con un morral cargado','Puente de cadera en el piso','Plancha, 20 segundos'];
 /* ================= FIN DE LO EDITABLE ================= */
 
-const $=i=>document.getElementById(i),K='gym-v2',es=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=v=>parseFloat(String(v??'').replace(',','.'));
+const $=i=>document.getElementById(i),NUEVO=new URLSearchParams(location.search).has('prueba'),K=NUEVO?'gym-v2-prueba':'gym-v2',es=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=v=>parseFloat(String(v??'').replace(',','.'));
 let A={},cur=-1,via='',tab=0,err=0,re='',tmr=0,W={};
-try{const d=JSON.parse(localStorage.getItem(K));if(d)({A,cur,via,W}=d)}catch{}
+// Con ?prueba al final del enlace, siempre abre vacío y no toca las respuestas guardadas
+try{if(NUEVO)localStorage.removeItem(K);const d=JSON.parse(localStorage.getItem(K));if(d)({A,cur,via,W}=d)}catch{}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify({A,cur,via,W}))}catch{}};
 const Q=()=>(via==='gym'?GYM:CASA).filter(q=>!(q.id==='esfuerzo'&&(A.exp==='Todavía no empiezo'||A.rutina==='Solo cardio o clases'||A.rutina==='Nada todavía'))&&!(q.id==='avance'&&A.exp==='Todavía no empiezo'));
 const lb=()=>A.uni==='lb',RAN=()=>({edad:['Edad','años',14,85],est:['Estatura','cm',135,210],peso:['Peso',lb()?'lb':'kg',lb()?80:35,lb()?450:205]}),kg=()=>lb()?num(A.peso)*.4536:num(A.peso);
