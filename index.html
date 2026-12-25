@@ -1,227 +1,183 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Cuestionario gym y comida</title>
-<meta name="claude:search" content="Cuestionario para armar un plan de comidas según el nivel de gimnasio. La persona responde sobre su entrenamiento, su salud, lo que come y sus gustos, ve en cuál de cuatro perfiles está y copia sus respuestas. Incluye un control corto cada dos semanas. Fondo claro, encabezado amarillo y una barra de pesas que se carga al avanzar.">
+<title>Carga la barra</title>
+<meta name="claude:search" content="Cuestionario rápido tipo juego sobre gimnasio y comida, con una pregunta por pantalla y una barra que se carga con cada respuesta. Tiene un camino estricto para quien va al gym y otro para quien no va. Al final muestra números diarios, rutina, un registro semanal y un control de dos semanas.">
+<meta name="description" content="Responde en pocos minutos y sal con tus números, tu rutina y tu primera semana.">
+<meta property="og:title" content="Carga la barra"><meta property="og:description" content="Unas preguntas rápidas. Sales con tus números, tu rutina y tu primera semana.">
+<meta property="og:image" content="https://cesarbarroetacamacho.github.io/plan-gym/gym.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#161616,#f3f3f0);--ln:light-dark(#d4d4cf,#3c3c3a);--so:light-dark(#f3f3ef,#222221);--ye:#f7c600;--re:light-dark(#b3122a,#ff8a93);--gr:#1f7a4a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Barlow,sans-serif;overflow-x:clip}
-.w{max-width:720px;margin:auto;padding-inline:18px}header{background:var(--ye);color:#161616;padding:16px 0 14px}
-h1,h2{font-family:"Barlow Condensed",sans-serif;line-height:1.02;text-wrap:balance;margin:0}h1{font-size:30px}h2{font-size:46px;margin:30px 0 6px}h3{font-size:19px;font-weight:600;line-height:1.25;margin:0 0 4px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}#bar{display:block;width:100%;height:74px;margin-top:6px}#pt{font-weight:500;margin:0}
-.in{font-size:19px;margin:0 0 22px}.q{padding:20px 0;border-top:1px solid var(--ln)}.q p{margin:0 0 6px;opacity:.8}
-.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}button,.bt{font:500 16px/1.2 Barlow,sans-serif;color:var(--ink);background:var(--so);border:1.5px solid var(--ln);border-radius:10px;min-height:46px;padding:9px 14px;cursor:pointer;text-align:left;text-decoration:none;display:inline-flex;align-items:center}
-button[aria-pressed=true]{background:var(--ye);border-color:var(--ye);color:#161616;font-weight:600}
-.f[data-s="1"]{background:var(--gr);border-color:var(--gr);color:#fff}.f[data-s="-1"]{color:var(--re);border-color:var(--re);text-decoration:line-through}
-.nu{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:10px}label{font-weight:500;display:block}input,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ln);border-radius:10px;width:100%;min-height:48px;padding:10px 12px;margin-top:4px}textarea{min-height:88px;resize:vertical}
-nav{display:flex;justify-content:space-between;gap:10px;padding:22px 0 60px}.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;font-size:18px;min-height:54px;padding-inline:24px}#mo{background:none;border-color:#161616;color:#161616}
-.pf{background:var(--c);color:var(--t,#fff);border-radius:16px;padding:24px;margin:18px 0}.pf h2{margin:0 0 8px;font-size:44px}.pf p{margin:0;font-size:18px}
-.al{border:2px solid var(--re);border-radius:14px;padding:16px 18px;margin:18px 0}.al h3{color:var(--re)}.al ul{margin:6px 0;padding-left:20px}#tx{min-height:220px;font-size:14px}.er{color:var(--re);font-weight:500;margin-top:8px!important}
-:focus-visible{outline:3px solid #2c6fd6;outline-offset:2px}small{font-size:15px}
+:root{color-scheme:light;--g:#f7c600;--t:#161616}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--g);color:var(--t);font:17px/1.42 Barlow,sans-serif;transition:background .35s;overflow-x:clip;min-height:100dvh}
+.w{max-width:640px;margin:auto;padding-inline:18px}h1,h2,h3,.n{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:.98;margin:0;text-wrap:balance}
+h1{font-size:clamp(60px,18vw,104px)}h2{font-size:clamp(40px,11vw,58px)}h3{font-size:28px;margin-bottom:8px}p{margin:0 0 10px}
+header{padding:12px 0 0}#top{display:flex;justify-content:space-between;align-items:center;min-height:46px}#bar{display:block;width:100%;height:72px}
+.d{animation:cae .4s cubic-bezier(.2,.9,.3,1)}@keyframes cae{from{transform:translateY(-60px);opacity:0}}.pg{animation:entra .28s ease-out}@keyframes entra{from{transform:translateX(36px);opacity:0}}
+button,.bt{font:600 18px/1.2 Barlow,sans-serif;cursor:pointer;border:0;border-radius:14px;min-height:56px;padding:13px 18px;text-align:left;background:#fff;color:#161616;text-decoration:none;display:flex;align-items:center;gap:10px;transition:transform .12s}button:active{transform:scale(.97)}
+button small{display:block;font-weight:400;font-size:15px;margin-top:2px}button[aria-pressed=true]{background:#161616;color:#fff}.y button[aria-pressed=true]{box-shadow:none}.k button[aria-pressed=true],.k .go{background:#f7c600;color:#161616}
+.lk{background:none;color:inherit;min-height:44px;padding:8px 0;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.op{display:grid;gap:10px;margin:20px 0}.op.c{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.di{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 22px}.di button{justify-content:center;padding:0;font:800 32px "Barlow Condensed";min-height:64px}
+.go{background:#161616;color:#fff;width:100%;justify-content:center;font-size:20px;min-height:60px}.re{font-weight:600;font-size:18px;margin:4px 0 10px}.er{font-weight:600;background:#fff;color:#a30f25;padding:10px 14px;border-radius:12px}
+.ca{position:relative;display:block;width:100%;min-height:200px;padding:0;overflow:hidden;color:#fff;background:#161616}.ca img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ca:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 20%,#000d)}.ca span{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;font-weight:500}.ca b{display:block;font:800 40px/1.15 "Barlow Condensed"}
+.me{background:#fff;color:#161616;border-radius:16px;padding:14px 18px;margin-bottom:10px}.me label{display:flex;justify-content:space-between;align-items:center;font-weight:600}.me input[type=text]{width:120px;border:0;background:none;text-align:right;font:800 46px/1 "Barlow Condensed";color:#161616;min-height:52px}
+input[type=range]{width:100%;height:40px;accent-color:#161616;margin:0}.tx{font:17px Barlow,sans-serif;width:100%;border:0;border-radius:14px;padding:15px;min-height:56px;margin:6px 0 12px;background:#fff;color:#161616}textarea.tx{min-height:96px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.ch button{min-height:46px;padding:10px 14px;font-size:16px;font-weight:500}
+#pl{display:block;width:210px;margin:12px auto}nav{padding:4px 0 50px}main{overflow-x:clip}
+.b{background:#fff;color:#161616;border-radius:18px;padding:20px;margin:14px 0}.b ul,.b ol{margin:8px 0;padding-left:20px}.b li{margin-bottom:6px}.nu{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}.nu .n{font-size:50px}.nu span{font-size:15px}
+.gr button{background:#ecebe4}.gr button[aria-pressed=true]{background:#161616;color:#fff}.b .op button:not([aria-pressed=true]){background:#ecebe4}.ta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0}.ta button{justify-content:center;padding:4px;font-size:15px;min-height:48px;text-align:center}.al{background:#a30f25;color:#fff}
+.se{display:grid;grid-template-columns:62px repeat(7,1fr);gap:5px;align-items:center;font-size:14px;font-weight:600}.se div{text-align:center}.se div:first-child,.se .l{text-align:left}.se button{min-height:44px;padding:0;background:#ecebe4;justify-content:center;border-radius:9px}.se button[aria-pressed=true]{background:#1f7a4a}
+.ej{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dddcd4;padding:8px 0}.ej b{white-space:nowrap}.b .go{background:#161616;color:#fff;margin:8px 0}.b .bt{background:#ecebe4;justify-content:center}
+:focus-visible{outline:3px solid #2c6fd6;outline-offset:3px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="w"><div class="top"><h1>Gym y comida</h1><button id="mo"></button></div><svg id="bar" viewBox="0 0 680 74" aria-hidden="true"></svg><p id="pt" aria-live="polite"></p></div></header>
+<header class="w"><div id="top"></div><svg id="bar" viewBox="0 0 680 80" aria-hidden="true"></svg></header>
 <main class="w" id="m"></main>
 <script>
 /* ============================================================
-   EDITA AQUÍ. Todo lo que se puede cambiar está en este bloque.
-   Tipos de pregunta (t):  one = una sola | many = varias | num = números
-                           text = texto  | food = toca 1 vez me gusta, 2 veces no lo como
-   req:1  la pregunta es obligatoria.
-   si:    la pregunta solo sale si se cumple. Ej.: si:a=>a.meta==='Subir músculo'
-   Agregar pregunta: copia una línea y ponle un id nuevo. Quitar: borra la línea.
+   EDITA AQUÍ
+   t: one = un toque y pasa sola | many = varias | dias | cuerpo | salud | plato | datos
+   Cada opción: ['texto','explicación corta','frase que sale en la pantalla siguiente']
    ============================================================ */
-const CONFIG={
-  whatsapp:'',                // número con código de país y sin "+". Vacío = la persona elige el chat
-  dias_control:14,            // cada cuánto se hace el control
-  proteina:[1.6,2.0],         // gramos por kilo al día
-  grasa:0.8,                  // gramos por kilo al día
-  ajuste:{'Bajar grasa':-.18,'Bajar grasa y ganar músculo':-.10,'Subir músculo':.08,'Rendir más y tener energía':0,'Mantenerme y comer mejor':0}
+const CONFIG={whatsapp:'',proteinaGym:[1.6,2.0],proteinaCasa:[1.2,1.6],grasa:.8};
+// Cuánto se ajusta la energía diaria según la meta
+const METAS={'Subir músculo':.08,'Perder grasa':-.18,'Perder grasa y subir músculo':-.10,'Ganar fuerza':.04,'Rendir en mi deporte':0,'Bajar de peso':-.15,'Tener más energía':0,'Comer mejor, sin dieta rara':0,'Verme más firme':-.05};
+const COLOR=['#f7c600','#1d4fa8','#a30f25','#1f7a4a'];
+const SALUD_ALTO=['Corazón','Riñones','Trastorno alimentario','Embarazo o lactancia','Dolor en el pecho al esforzarme','Desmayos o mareos fuertes'];
+const SALUD_REVISAR=['Presión alta','Diabetes o prediabetes','Tiroides','Lesión o cirugía reciente','Otra condición','Tomo medicamentos','Alergia a un alimento'];
+const S={
+ cuerpo:{id:'cuerpo',t:'cuerpo',l:'Tus medidas'},
+ dia:{id:'dia',t:'one',l:'Fuera del ejercicio, tu día es...',o:[['Sentado casi siempre'],['Camino algo'],['De pie o caminando mucho'],['Trabajo físico pesado']]},
+ salud:{id:'salud',t:'salud',l:'¿Tienes algo de esto?',p:'En serio. Aquí no se juega.'},
+ plato:{id:'plato',t:'plato',l:'Último disco: arma tu plato',p:'Elige lo que comerías todas las semanas.'}
 };
-const PERFILES={
-  cero:{n:'Empiezas de cero',c:'#1f7a4a',x:'Tu plan tendrá pocas reglas y comidas fáciles. La meta del primer mes es crear el hábito.'},
-  va:{n:'Ya vas al gym',c:'#1d4fa8',x:'Tienes buena base. Tu plan afina las cantidades y qué comer antes y después de entrenar.'},
-  mal:{n:'Entrenas, pero la comida te frena',c:'#b3122a',x:'El esfuerzo ya lo haces. Tu plan ataca primero la falla más grande de tu alimentación.'},
-  serio:{n:'Te lo tomas en serio',c:'#161616',x:'Tu plan lleva números diarios, días distintos según el entrenamiento y ajustes con tus datos.'}
-};
-// Reglas que deciden el perfil. Se leen de arriba hacia abajo: gana la primera que se cumpla.
-const REGLAS=[
-  ['cero',a=>['Nunca he ido','Menos de 3 meses'].includes(a.exp)||a.dias==='Todavía ninguno'],
-  ['serio',a=>a.compromiso==='Pesar la comida y anotar todo'],
-  ['mal',a=>a.come==='Como lo que haya'||a.come==='Bien entre semana, mal el fin de semana'||['No veo cambios','Me estanqué'].includes(a.resultado)||(a.fallas||[]).filter(x=>x!=='Ninguna').length>2],
-  ['va',a=>true]
-];
-// Salud: ALTO detiene el plan hasta que un profesional lo apruebe. REVISAR deja seguir con cuidado.
-const ALTO=['Enfermedad del corazón','Enfermedad de los riñones','Trastorno alimentario, ahora o antes','Embarazo o lactancia'];
-const REVISAR=['Presión alta','Diabetes o prediabetes','Tiroides','Hígado graso u otro problema del hígado','Gastritis, reflujo o colon irritable','Ácido úrico alto o gota','Lesión o cirugía reciente'];
-const SENAL=['Dolor en el pecho','Desmayos o mareos fuertes','Falta de aire fuera de lo normal','Palpitaciones raras'];
-const sano=a=>!(a.cond||[]).some(x=>ALTO.includes(x))&&!(+a.edad<18);
-const entrena=a=>a.exp&&a.exp!=='Nunca he ido'&&a.dias!=='Todavía ninguno';
-const serio=a=>a.compromiso==='Pesar la comida y anotar todo';
-
-const INICIO=[
-{t:'Sobre ti',i:'Son unos 10 minutos. Tus respuestas se quedan en este teléfono hasta que tú las mandes.',q:[
-  {id:'nombre',t:'text',l:'¿Cómo te llamas?',req:1,corto:1},
-  {id:'lugar',t:'text',l:'¿En qué ciudad y país vives?',p:'Para usar comida que consigas ahí.',corto:1},
-  {id:'sexo',t:'one',l:'Sexo biológico',p:'Lo pide la fórmula de energía.',o:['Mujer','Hombre'],req:1},
-  {id:'uni',t:'one',l:'¿Pesas en kilos o en libras?',o:['Kilos','Libras'],req:1},
-  {id:'cuerpo',t:'num',l:'Tus medidas',p:'La cintura se mide a la altura del ombligo, sin apretar.',req:1,f:[['edad','Edad','años',12,90],['est','Estatura','cm',120,220],['peso','Peso actual','',30,600],['cintura','Cintura (opcional)','cm',45,200,1]]},
-  {id:'cambio',t:'one',l:'En los últimos 3 meses, tu peso',o:['Bajó','Sigue igual','Subió','No sé']},
-  {id:'dia',t:'one',l:'Sin contar el gym, ¿cómo es tu día?',o:['Sentado casi todo el día','Camino algo','De pie o caminando mucho','Trabajo físico pesado'],req:1}]},
-{t:'Tu salud',i:'Esto va primero. Hay casos en los que un médico debe dar el visto bueno antes de empezar.',q:[
-  {id:'cond',t:'many',l:'¿Tienes o tuviste algo de esto?',o:[...ALTO,...REVISAR,'Ninguna'],req:1},
-  {id:'senal',t:'many',l:'Al hacer esfuerzo, ¿has sentido algo de esto?',o:[...SENAL,'Ninguna'],req:1},
-  {id:'toma',t:'one',l:'¿Tomas algún medicamento?',o:['Sí','No'],req:1},
-  {id:'meds',t:'text',l:'¿Cuáles, y a qué hora?',si:a=>a.toma==='Sí',req:1},
-  {id:'alergia',t:'text',l:'¿Alergias o intolerancias?',p:'Si no tienes, escribe "ninguna".',req:1},
-  {id:'pesada',t:'many',l:'¿Qué te cae pesado?',o:['Leche','Queso','Granos','Pan y harinas','Brócoli o repollo','Picante','Frituras','Café','Nada']},
-  {id:'sueno',t:'one',l:'¿Cuánto duermes?',o:['Menos de 6 horas','6 a 7','7 a 8','Más de 8']},
-  {id:'estres',t:'one',l:'¿Cómo está tu estrés?',o:['Bajo','Medio','Alto']}]},
-{t:'Tu gym',i:'Con esto se decide cuánto comer y a qué hora.',q:[
-  {id:'exp',t:'one',l:'¿Cuánto tiempo llevas entrenando?',o:['Nunca he ido','Menos de 3 meses','3 a 12 meses','1 a 3 años','Más de 3 años'],req:1},
-  {id:'dias',t:'one',l:'¿Cuántos días por semana entrenas de verdad?',p:'Los que cumples, no los que quisieras.',o:['Todavía ninguno','1 a 2','3','4','5','6 o más'],req:1},
-  {id:'quiere',t:'one',l:'¿Cuántos días quieres ir?',o:['2','3','4','5','6'],si:a=>!entrena(a)},
-  {id:'tipo',t:'many',l:'¿Qué haces o quieres hacer?',o:['Pesas','Máquinas','Cardio','Clases o funcional','Correr','Deporte','No sé todavía']},
-  {id:'dura',t:'one',l:'¿Cuánto dura tu entrenamiento?',o:['30 minutos','45 minutos','1 hora','1 hora y media','2 horas o más'],si:entrena,req:1},
-  {id:'hora',t:'one',l:'¿A qué hora entrenas o entrenarías?',o:['Temprano, en ayunas','Mañana, ya desayuné','Mediodía','Tarde','Noche','Cambia mucho']},
-  {id:'intensidad',t:'one',l:'Al terminar una serie de pesas, ¿cuántas repeticiones más podrías hacer?',o:['Ninguna','1 a 3','4 o más','No hago pesas'],si:entrena},
-  {id:'rutina',t:'text',l:'¿Qué entrenas cada día?',p:'Ejemplo: lunes pierna, martes pecho. Sirve para dar más comida los días duros.',si:entrena},
-  {id:'resultado',t:'one',l:'¿Cómo van tus resultados?',o:['Voy bien','Voy lento','Me estanqué','No veo cambios','No los mido'],si:entrena,req:1},
-  {id:'cargas',t:'text',l:'Tus pesos de hoy en 3 ejercicios',p:'Ejemplo: sentadilla 60 kg por 8.',si:a=>entrena(a)&&serio(a)},
-  {id:'supl',t:'many',l:'¿Qué suplementos usas?',o:['Proteína','Creatina','Preentreno o cafeína','Quemador de grasa','Vitaminas','Esteroides u hormonas','Ninguno']}]},
-{t:'Tu meta',i:'Una sola meta principal. Las demás llegan después.',q:[
-  {id:'meta',t:'one',l:'¿Qué quieres lograr primero?',o:Object.keys(CONFIG.ajuste),req:1},
-  {id:'pmeta',t:'num',l:'¿Tienes un peso en mente?',p:'Opcional.',f:[['pesometa','Peso meta','',30,600,1]],si:a=>sano(a)&&a.meta&&/Bajar|Subir/.test(a.meta)},
-  {id:'compromiso',t:'one',l:'Siendo honesto, ¿hasta dónde llegarías?',o:['Cambios pequeños y fáciles','Seguir un menú ya armado','Pesar la comida y anotar todo'],req:1},
-  {id:'fecha',t:'text',l:'¿Hay una fecha o un motivo?',p:'Un viaje, una boda, sentirte mejor.',corto:1},
-  {id:'freno',t:'many',l:'¿Qué te ha hecho abandonar antes?',o:['Falta de tiempo','Hambre','Aburrimiento','Dinero','Fines de semana','No vi resultados','Me enredo con los números','Nunca lo intenté']}]},
-{t:'Cómo comes hoy',i:'Sin pena. La respuesta real sirve más que la bonita.',q:[
-  {id:'come',t:'one',l:'¿Cómo describes tu alimentación?',o:['Como lo que haya','Bien entre semana, mal el fin de semana','Más o menos bien, sin medir','Cuidada y constante'],req:1},
-  {id:'ayer',t:'text',l:'¿Qué comiste ayer, desde que despertaste?',p:'Con bebidas y cantidades aproximadas. Es la pregunta que más ayuda.',req:1},
-  {id:'fallas',t:'many',l:'¿Cuáles te pasan seguido?',o:['Me salto comidas','Como poca proteína','Llego sin energía al gym','No como después de entrenar','Como mucho en la noche','Pico entre comidas','Tomo refrescos o jugos','Compro comida en la calle','Casi no como vegetales','Ninguna'],req:1},
-  {id:'prot',t:'one',l:'¿En cuántas comidas del día hay carne, pollo, pescado, huevo o granos?',o:['0 a 1','2','3','4 o más']},
-  {id:'hambre',t:'one',l:'¿Cómo es tu hambre?',o:['Poca','Normal','Mucha','Me ataca en la noche']},
-  {id:'agua',t:'one',l:'¿Cuánta agua tomas?',o:['Menos de 1 litro','1 a 2 litros','Más de 2 litros']},
-  {id:'cafe',t:'one',l:'¿Tazas de café al día?',o:['0','1','2','3 o más']},
-  {id:'alcohol',t:'one',l:'¿Alcohol?',o:['Nunca','1 o 2 veces al mes','Cada semana','Varias veces por semana']},
-  {id:'medido',t:'text',l:'Si ya cuentas calorías o proteína, ¿cuánto comes al día?',si:serio,corto:1}]},
-{t:'Tu rutina y cocina',i:'El plan tiene que caber en tu vida.',q:[
-  {id:'comidas',t:'one',l:'¿Cuántas veces quieres comer al día?',o:['3','4','5','Lo que recomiendes']},
-  {id:'horas',t:'text',l:'¿A qué hora despiertas, comes y te acuestas?',corto:1},
-  {id:'donde',t:'one',l:'¿Dónde almuerzas entre semana?',o:['En casa','Llevo envase','Compro afuera','Varía']},
-  {id:'cocina',t:'one',l:'¿Quién cocina?',o:['Yo','Otra persona','Casi nadie']},
-  {id:'veces',t:'one',l:'¿Cada cuánto puedes cocinar?',o:['1 día por semana','2 días por semana','Un poco cada día']},
-  {id:'tiempo',t:'one',l:'¿Cuánto tiempo por vez?',o:['30 minutos','1 hora','2 horas','3 o más']},
-  {id:'equipo',t:'many',l:'¿Qué tienes en casa?',o:['Estufa','Horno','Microondas','Freidora de aire','Olla de presión','Licuadora','Balanza de cocina','Congelador con espacio','Envases']},
-  {id:'repite',t:'one',l:'¿Cuántos días aguantas la misma comida?',o:['1','2','3','4 o más']},
-  {id:'personas',t:'one',l:'¿Para cuántos se cocina?',o:['Solo para mí','2','3 o más']},
-  {id:'presu',t:'text',l:'¿Cuánto puedes gastar en comida por semana?',p:'Escribe también la moneda.',corto:1}]},
-{t:'Lo que te gusta',i:'Toca una vez si te gusta y dos veces si no lo comes. Si te da igual, déjalo sin tocar.',q:[
-  {id:'f1',t:'food',l:'Proteínas',o:['Pechuga de pollo','Muslo de pollo','Carne molida','Bistec','Carne mechada','Cerdo','Pavo','Pescado blanco','Salmón','Atún en lata','Sardina','Camarón','Huevos','Claras','Yogur griego','Queso blanco','Tofu','Proteína en polvo']},
-  {id:'f2',t:'food',l:'Energía',o:['Arroz','Pasta','Papa','Batata','Yuca','Plátano','Arepa','Avena','Pan','Tortillas','Quinoa','Maíz','Caraotas o frijoles','Lentejas','Garbanzos']},
-  {id:'f3',t:'food',l:'Vegetales',o:['Brócoli','Zanahoria','Calabacín','Vainitas','Espinaca','Lechuga','Tomate','Pepino','Pimentón','Cebolla','Berenjena','Repollo','Auyama','Coliflor','Champiñones']},
-  {id:'f4',t:'food',l:'Frutas',o:['Cambur','Manzana','Fresas','Mango','Piña','Lechosa','Patilla','Melón','Naranja','Uvas']},
-  {id:'f5',t:'food',l:'Grasas buenas',o:['Aguacate','Aceite de oliva','Maní o mantequilla de maní','Nueces y almendras','Chía','Aceitunas']},
-  {id:'estilo',t:'many',l:'¿Qué sabores prefieres?',o:['Casero criollo','Mexicano','Italiano','Asiático','Parrilla','Bowls','Ensaladas','Sopas y cremas']},
-  {id:'picante',t:'one',l:'¿Picante?',o:['Nada','Poco','Mucho']},
-  {id:'antojo',t:'text',l:'¿Qué comida no quieres dejar?',corto:1}]},
-{t:'Tu plan',i:'Últimos detalles de cómo lo quieres.',q:[
-  {id:'medir',t:'one',l:'¿Cómo quieres ver las porciones?',o:['En gramos','En tazas y cucharadas','Con la mano']},
-  {id:'numeros',t:'one',l:'¿Quieres ver calorías y proteína?',o:['Sí, por comida','Solo el total del día','No, solo porciones'],si:sano},
-  {id:'semanas',t:'one',l:'¿Cuántas semanas de menú?',o:['1','2','4']},
-  {id:'libre',t:'one',l:'¿Comidas libres por semana?',o:['Ninguna','1','2']},
-  {id:'extra',t:'text',l:'¿Algo más que deba saber?'}]}
-];
-const CONTROL=[
-{t:'Control',i:'Son 2 minutos. Con esto se corrige el plan. Pésate al despertar, después del baño.',q:[
-  {id:'nombre',t:'text',l:'¿Cómo te llamas?',req:1,corto:1},
-  {id:'cmeta',t:'one',l:'¿Cuál es tu meta?',o:Object.keys(CONFIG.ajuste),req:1},
-  {id:'cn',t:'num',l:'Tus números',req:1,p:'Usa la misma unidad, kilos o libras, en los dos pesos.',f:[['antes','Peso anterior','',30,600],['ahora','Peso de hoy','',30,600],['pasaron','Días entre los dos','días',3,120],['ccin','Cintura (opcional)','cm',45,200,1]]},
-  {id:'cumple',t:'one',l:'¿Cuánto cumpliste el plan?',o:['Casi todo','Más de la mitad','La mitad o menos'],req:1},
-  {id:'cdias',t:'one',l:'¿Cuántos días entrenaste por semana?',o:['0','1 a 2','3','4','5 o más']},
-  {id:'fuerza',t:'one',l:'Tus pesos en el gym',o:['Subieron','Siguen igual','Bajaron','No hago pesas']},
-  {id:'chambre',t:'one',l:'¿Pasaste hambre?',o:['No','A veces','Mucha']},
-  {id:'energia',t:'one',l:'¿Tu energía al entrenar?',o:['Buena','Normal','Baja']},
-  {id:'csalud',t:'one',l:'¿Mareos, medicina nueva o algo raro de salud?',o:['No','Sí'],req:1},
-  {id:'cual',t:'text',l:'Cuéntame qué pasó',si:a=>a.csalud==='Sí',req:1},
-  {id:'cfoto',t:'text',l:'¿Qué comida quitarías y cuál repetirías?'}]}
-];
+const COCINA=['Yo, un día para toda la semana','Yo, varios días','Otra persona','Casi nadie'];
+const GYM=[
+ {id:'meta',t:'one',l:'¿Cuál es tu meta en el gym?',p:'Una sola. La más importante.',o:[['Subir músculo','','Entonces hay que comer. Sin excusas.'],['Perder grasa','','Se pierde grasa comiendo bien, no pasando hambre.'],['Perder grasa y subir músculo','','Se puede, sobre todo si estás empezando o volviendo.'],['Ganar fuerza','','Pocos ejercicios, bien hechos y anotados.'],['Rendir en mi deporte','','La fuerza va a favor de tu deporte, no en contra.']]},
+ {id:'exp',t:'one',l:'¿Cuánto llevas entrenando en serio?',o:[['Todavía no empiezo','','Buen momento: al principio es cuando más rápido se avanza.'],['Menos de 3 meses','','Primero técnica y constancia. Después, peso.'],['De 3 a 12 meses','','Aquí es donde muchos se estancan. Vamos a evitarlo.'],['Más de 1 año','','A tu nivel, el detalle es lo que cuenta.']]},
+ {id:'dias',t:'dias',l:'¿Cuántos días vas a cumplir?',p:'Los que puedes de verdad, hasta en una semana mala.'},
+ {id:'rutina',t:'one',l:'¿Qué haces hoy en el gym?',o:[['Sigo una rutina escrita','','Bien. Ahora hay que progresar en ella.'],['Uso máquinas, según lo que haya','','Sin rutina no hay forma de medir. Te llevas una.'],['Solo cardio o clases','','Falta la fuerza. Es la que cuida tu músculo.'],['Nada todavía','','Te llevas la rutina lista.']]},
+ {id:'esfuerzo',t:'one',l:'Terminas una serie. ¿Cuántas más podrías hacer?',o:[['Ninguna','Voy al máximo siempre','No hace falta llegar siempre al límite.'],['De 1 a 3','Difícil, pero controlado','Justo ahí se trabaja bien.'],['4 o más','Me queda bastante','Ahí se te está yendo progreso.'],['No sé','','Vas a aprender a medirlo.']]},
+ {id:'avance',t:'one',l:'¿Cómo van tus resultados?',o:[['Se notan'],['Lentos'],['Estancado'],['Aún no empiezo']]},
+ {id:'hora',t:'one',l:'¿A qué hora entrenas?',o:[['Temprano, sin desayunar'],['En la mañana, ya comí'],['Al mediodía'],['En la tarde'],['En la noche']]},
+ {id:'fallas',t:'many',l:'¿Dónde se te cae la comida?',p:'Toca todas las que te pasen.'},
+ {id:'nivel',t:'one',l:'¿Qué tan estricto lo quieres?',o:[['Firme','Sigo el menú casi siempre','Firme y constante le gana a perfecto por dos semanas.'],['Estricto','Menú y rutina completos, una comida libre','Bien. Se cumple y se mide.'],['Sin excusas','Peso la comida y anoto cada serie','Entonces todo queda anotado.']]},
+ S.cuerpo,S.dia,S.salud,S.plato];
+const CASA=[
+ {id:'meta',t:'one',l:'¿Qué quieres cambiar primero?',o:[['Bajar de peso','','Sin dietas de hambre.'],['Tener más energía','','Se arregla con comida, sueño y movimiento.'],['Comer mejor, sin dieta rara','','Comida normal, mejor armada.'],['Verme más firme','','Unos minutos de fuerza en casa ayudan mucho.']]},
+ {id:'tiempo',t:'one',l:'¿Cuánto tiempo le das a moverte?',p:'En casa, sin máquinas.',o:[['10 minutos al día','','Diez minutos cumplidos valen más que una hora imaginaria.'],['20 minutos, 3 días','','Perfecto para empezar.'],['30 minutos, 4 días','','Con eso se nota.']]},
+ {id:'fallas',t:'many',l:'¿Dónde se te cae la comida?',p:'Toca todas las que te pasen.'},
+ {id:'antojo',t:'one',l:'¿Cuándo te ataca el hambre?',o:[['En la mañana'],['En la tarde'],['En la noche'],['No me pasa']]},
+ S.cuerpo,S.dia,S.salud,S.plato];
+// Falla y su corrección. Van por importancia: la primera marcada es la "fuga número 1".
+const FALLAS=[
+ ['Como poca proteína','Proteína en cada comida, siempre. Es lo primero que se sirve en el plato.'],
+ ['Me salto comidas','Fija 3 horas de comida y ponles alarma. No se negocian.'],
+ ['El fin de semana lo daño todo','Una sola comida libre, elegida antes del viernes. El resto, igual que el lunes.'],
+ ['Tomo refrescos, jugos o alcohol','Agua en lugar de refresco y jugo desde hoy. El alcohol, fuera de los días de semana.'],
+ ['Pico o ceno demasiado','Merienda con proteína a media tarde y cocina cerrada después de cenar.'],
+ ['Casi no como vegetales','Medio plato de vegetales en almuerzo y cena.'],
+ ['Duermo poco','Hora fija para acostarte, siete días. Dormir mal te da más hambre al día siguiente.']];
+const PLATO={Proteína:['Pollo','Carne','Pescado','Atún','Huevos','Cerdo','Yogur griego','Granos'],Energía:['Arroz','Papa','Pasta','Arepa','Avena','Batata','Plátano','Pan'],Vegetales:['Ensalada','Brócoli','Zanahoria','Calabacín','Vainitas','Espinaca','Tomate','Repollo']};
+const HORAS={'Temprano, sin desayunar':['Un cambur o nada, si te sientes bien.','Desayuno completo con proteína al terminar.'],'En la mañana, ya comí':['Desayuno con proteína y energía, 1 o 2 horas antes.','Almuerzo normal con proteína.'],'Al mediodía':['Desayuno completo y una fruta 1 hora antes.','Almuerzo con proteína y arroz, papa o pasta.'],'En la tarde':['Almuerzo completo y una merienda 1 hora antes.','Cena con proteína y energía.'],'En la noche':['Merienda con proteína y fruta 1 hora antes.','Cena completa aunque sea tarde. No te acuestes sin comer.']};
+// Rutinas. m = ejercicio principal, a = accesorio
+const SES={
+ 'Completo A':['m Sentadilla o prensa','m Press de pecho','m Remo sentado','a Curl femoral','a Plancha'],
+ 'Completo B':['m Peso muerto rumano','m Jalón al pecho','m Press de hombro','a Zancadas','a Elevación de talones'],
+ 'Completo C':['m Prensa','m Press inclinado','m Remo con mancuerna','a Hip thrust','a Elevaciones laterales'],
+ 'Torso A':['m Press de pecho','m Remo sentado','m Press de hombro','a Jalón al pecho','a Bíceps y tríceps'],
+ 'Pierna A':['m Sentadilla o prensa','m Peso muerto rumano','a Extensión de pierna','a Curl femoral','a Elevación de talones'],
+ 'Torso B':['m Jalón al pecho','m Press inclinado','m Remo con mancuerna','a Elevaciones laterales','a Bíceps y tríceps'],
+ 'Pierna B':['m Hip thrust','m Prensa','a Zancadas','a Curl femoral','a Plancha'],
+ 'Empuje':['m Press de pecho','m Press de hombro','a Press inclinado','a Elevaciones laterales','a Tríceps'],
+ 'Tirón':['m Jalón al pecho','m Remo sentado','a Remo con mancuerna','a Hombro posterior','a Bíceps']};
+const SEM={1:['Completo A'],2:['Completo A','Completo B'],3:['Completo A','Completo B','Completo C'],4:['Torso A','Pierna A','Torso B','Pierna B'],5:['Torso A','Pierna A','Empuje','Tirón','Pierna B'],6:['Empuje','Tirón','Pierna A','Empuje','Tirón','Pierna B']};
+const ENCASA=['Sentarte y pararte de una silla','Empujes contra la pared o la mesa','Remo con un morral cargado','Puente de cadera en el piso','Plancha, 20 segundos'];
 /* ================= FIN DE LO EDITABLE ================= */
 
-const $=i=>document.getElementById(i),K='gym-cuestionario-v1',es=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let A={},cur=0,modo='inicio',err=0;
-try{const d=JSON.parse(localStorage.getItem(K));if(d)({A,cur,modo}=d)}catch{}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify({A,cur,modo}))}catch{}};
-const SE=()=>modo==='inicio'?INICIO:CONTROL,vis=s=>s.q.filter(q=>!q.si||q.si(A));
-const num=v=>parseFloat(String(v??'').replace(',','.'));
-const okf=([id,,,mn,mx,opt])=>{const v=A[id];if(v==null||v==='')return !!opt;const n=num(v);return n>=mn&&n<=mx};
-const lleno=q=>q.t==='num'?q.f.every(okf):q.t==='food'?Object.keys(A[q.id]||{}).length>0:Array.isArray(A[q.id])?A[q.id].length>0:!!String(A[q.id]??'').trim();
-const falta=()=>SE().flatMap((s,i)=>vis(s).filter(q=>(q.req||q.t==='num')&&!lleno(q)).map(q=>[i,q]));
-const kg=v=>A.uni==='Libras'?num(v)*.4536:num(v);
-const perfil=()=>A.forzado||REGLAS.find(r=>r[1](A))[0];
-function alertas(){const c=A.cond||[],p=kg(A.peso),imc=p/(num(A.est)/100)**2,alto=[],rev=[];
-  c.forEach(x=>ALTO.includes(x)?alto.push(x):REVISAR.includes(x)&&rev.push(x));(A.senal||[]).forEach(x=>SENAL.includes(x)&&alto.push(x+' al hacer esfuerzo'));
-  if(num(A.edad)<18)alto.push('Menor de 18 años');if(imc<18.5)alto.push('Peso bajo para la estatura');if(num(A.edad)>=65)rev.push('65 años o más');
-  if(A.toma==='Sí')rev.push('Toma medicamentos');(A.supl||[]).forEach(x=>/Quemador|Esteroides/.test(x)&&rev.push('Usa: '+x.toLowerCase()));
-  if(A.pesometa&&sano(A)&&kg(A.pesometa)/(num(A.est)/100)**2<18.5)alto.push('El peso meta es demasiado bajo');return{alto,rev,imc}}
-function calculo(){if(falta().length||alertas().alto.length)return null;
-  const p=kg(A.peso),h=num(A.est),b=10*p+6.25*h-5*num(A.edad)+(A.sexo==='Hombre'?5:-161),f=[1.3,1.4,1.55,1.7][INICIO[0].q.find(q=>q.id==='dia').o.indexOf(A.dia)],
-  D={'1 a 2':1.5,'3':3,'4':4,'5':5,'6 o más':6}[A.dias]||0,H={'30 minutos':.5,'45 minutos':.75,'1 hora':1,'1 hora y media':1.5,'2 horas o más':2}[A.dura]||0,
-  g=b*f+4*p*H*D/7,piso=Math.max(b,A.sexo==='Hombre'?1500:1200),k=Math.max(piso,g*(1+CONFIG.ajuste[A.meta])),
-  ref=25*(h/100)**2,pr=p>ref*1.2?ref+(p-ref)*.25:p,P=CONFIG.proteina.map(x=>x*pr),G=Math.max(CONFIG.grasa*pr,k*.2/9),mid=(P[0]+P[1])/2,
-  up=D&&D<6.5?k*.08:0,r=x=>Math.round(x/10)*10;
-  return{b:r(b),g:r(g),k:r(k),P:P.map(x=>Math.round(x/5)*5),G:Math.round(G/5)*5,C:Math.round((k-mid*4-G*9)/4/5)*5,si:r(k+up*(7-D)/7),no:r(Math.max(piso,k-up*D/7))}}
-const val=q=>{if(q.t==='num')return q.f.map(([id,l,u])=>l.replace(' (opcional)','')+': '+(A[id]?A[id]+' '+(u||(modo==='inicio'?(A.uni||'').toLowerCase():'')):'sin responder')).join(', ');
-  if(q.t==='food'){const o=A[q.id]||{},g=n=>Object.keys(o).filter(k=>o[k]===n).join(', ')||'nada marcado';return'\n  Le gusta: '+g(1)+'\n  No come: '+g(-1)}
-  const v=A[q.id];return(Array.isArray(v)?v.join(', '):v)||'sin responder'};
-function resumen(){const o=[];if(modo==='inicio'){const a=alertas(),c=calculo();o.push('CUESTIONARIO GYM, versión 1','PERFIL: '+PERFILES[perfil()].n+(A.forzado?' (lo eligió la persona)':''),'');
-    o.push('ALTO, necesita aprobación profesional: '+(a.alto.join(', ')||'nada marcado'),'REVISAR: '+(a.rev.join(', ')||'nada marcado'),'');
-    if(c)o.push('CÁLCULO INICIAL (estimado, se corrige con el control)','Gasto diario: '+c.g+' kcal. Meta: '+c.k+' kcal','Día de entrenar: '+c.si+' kcal. Día de descanso: '+c.no+' kcal','Proteína: '+c.P.join(' a ')+' g. Grasa: '+c.G+' g. Carbohidratos: '+c.C+' g','');
-    else o.push('CÁLCULO INICIAL: no se hizo, '+(falta().length?'faltan datos':'primero la aprobación profesional'),'')}
-  else{const s=sem();o.push('CONTROL GYM, versión 1',s?`Cambio: ${s.t} por semana (${s.p} % del peso)`:'Faltan datos',s?'Sugerencia: '+s.x:'','')}
-  SE().forEach(s=>{o.push('## '+s.t);vis(s).forEach(q=>o.push('- '+q.l+' '+val(q)));o.push('')});return o.join('\n')}
-function sem(){if(falta().length)return null;const a=num(A.antes),d=(num(A.ahora)-a)/num(A.pasaron)*7,p=d/a*100,m=A.cmeta;let x;
-  if(A.csalud==='Sí')x='No cambiar nada. Primero resolver el tema de salud con un médico.';
-  else if(A.cumple!=='Casi todo')x='No tocar las cantidades. Simplificar el menú para que se pueda cumplir.';
-  else if(num(A.pasaron)<10)x='Esperar a completar 2 semanas antes de cambiar.';
-  else if(/^Bajar/.test(m))x=p<-1?'Baja demasiado rápido. Subir entre 100 y 200 kcal.':p>-.2&&m==='Bajar grasa'?'Casi no baja. Quitar entre 100 y 150 kcal de carbohidrato o grasa, no de proteína.':A.chambre==='Mucha'?'Va bien, pero con hambre. Más vegetales y volumen, mismas calorías.':'Va bien. No cambiar.';
-  else if(m==='Subir músculo')x=p<.1?'No sube. Sumar entre 100 y 200 kcal, sobre todo carbohidrato.':p>.5?'Sube muy rápido. Quitar unas 100 kcal.':'Va bien. No cambiar.';
-  else x=Math.abs(p)>.5?'El peso se mueve. Ajustar unas 100 kcal en sentido contrario.':'Va bien. No cambiar.';
-  return{t:(d>0?'+':'')+d.toFixed(2),p:p.toFixed(2),x}}
-function barra(){const s=SE(),n=s.length,done=s.map(x=>{const v=vis(x).filter(q=>q.req);return v.length?v.every(lleno):vis(x).some(lleno)}),co=['#1f7a4a','#1d4fa8','#b3122a','#161616'];let h='<rect x="0" y="34" width="680" height="6" rx="3" fill="#161616"/><rect x="250" y="31" width="180" height="12" rx="3" fill="#161616"/>';
-  for(let i=0;i<n;i++){const l=i%2===0,j=i>>1,x=l?224-j*26:436+j*26,H=[70,60,50,40][j]||34,c=co[j%4];h+=`<rect x="${x}" y="${37-H/2}" width="20" height="${H}" rx="5" fill="${done[i]?c:'none'}" stroke="#161616" stroke-width="2" ${done[i]?'':'stroke-dasharray="4 4"'}/>`}
-  $('bar').innerHTML=h;$('pt').textContent=cur<n?`Parte ${cur+1} de ${n}`:'Resultado';$('mo').textContent=modo==='inicio'?'Ya tengo plan: hacer control':'Volver al cuestionario'}
-function pinta(q){let h=`<div class="q" id="q-${q.id}"><h3 id="l-${q.id}">${es(q.l)}</h3>${q.p?`<p>${es(q.p)}</p>`:''}`;
-  if(q.t==='one'||q.t==='many')h+=`<div class="ch" role="group" aria-labelledby="l-${q.id}">${q.o.map(o=>`<button data-q="${q.id}" data-v="${es(o)}" data-t="${q.t}" aria-pressed="${q.t==='one'?A[q.id]===o:(A[q.id]||[]).includes(o)}">${es(o)}</button>`).join('')}</div>`;
-  if(q.t==='food')h+=`<div class="ch">${q.o.map(o=>{const s=(A[q.id]||{})[o]||0;return`<button class="f" data-q="${q.id}" data-v="${es(o)}" data-t="food" data-s="${s}" aria-label="${es(o)}: ${s>0?'me gusta':s<0?'no lo como':'me da igual'}">${es(o)}</button>`}).join('')}</div>`;
-  if(q.t==='num')h+=`<div class="nu">${q.f.map(([id,l,u])=>`<label>${l}${u?', '+u:modo==='inicio'&&A.uni?', '+A.uni.toLowerCase():''}<input id="i-${id}" data-i="${id}" inputmode="decimal" autocomplete="off" value="${es(A[id]??'')}"></label>`).join('')}</div>`;
-  if(q.t==='text')h+=q.corto?`<input id="i-${q.id}" data-i="${q.id}" aria-labelledby="l-${q.id}" value="${es(A[q.id]??'')}">`:`<textarea id="i-${q.id}" data-i="${q.id}" aria-labelledby="l-${q.id}">${es(A[q.id]??'')}</textarea>`;
-  if(err&&(q.req||q.t==='num')&&!lleno(q))h+=`<p class="er">${q.t==='num'?'Revisa: falta un número o no parece correcto.':'Falta esta respuesta.'}</p>`;return h+'</div>'}
-function draw(){const s=SE(),n=s.length;cur=Math.max(0,Math.min(cur,n));barra();
-  if(cur<n){const x=s[cur];$('m').innerHTML=`<h2>${x.t}</h2><p class="in">${x.i}</p>${vis(x).map(pinta).join('')}<nav>${cur?'<button data-a="b">Atrás</button>':'<span></span>'}<button class="go" data-a="n">${cur===n-1?'Ver resultado':'Siguiente'}</button></nav>`;return}
-  const f=falta();let h;
-  if(f.length)h=`<h2>Falta poco</h2><p class="in">Toca cada una para responderla.</p><div class="ch">${f.map(([i,q])=>`<button data-a="ir" data-i2="${i}" data-id="${q.id}">${es(q.l)}</button>`).join('')}</div><nav><button data-a="b">Atrás</button></nav>`;
-  else{if(modo==='inicio'){const p=perfil(),P=PERFILES[p],a=alertas();h=`<div class="pf" style="--c:${P.c}"><h2>${P.n}</h2><p>${P.x}</p></div>`;
-      if(a.alto.length)h+=`<div class="al"><h3>Primero, un médico o nutricionista</h3><ul>${a.alto.map(x=>`<li>${es(x)}</li>`).join('')}</ul><p>Manda tus respuestas igual, pero no empieces un plan ni cambies tu comida hasta tener su aprobación.</p>${(A.senal||[]).some(x=>SENAL.includes(x))?'<p><b>Deja el ejercicio fuerte hasta que te revisen. Si te pasa ahora, ve a emergencias.</b></p>':''}</div>`;
-      else if(a.rev.length)h+=`<div class="al"><h3>Coméntaselo a tu médico</h3><ul>${a.rev.map(x=>`<li>${es(x)}</li>`).join('')}</ul><p>Enséñale el plan antes de empezar.</p></div>`;
-      h+=`<div class="q"><h3>¿No te suena? Elige otro</h3><div class="ch">${Object.keys(PERFILES).map(k=>`<button data-a="pf" data-k="${k}" aria-pressed="${k===p}">${PERFILES[k].n}</button>`).join('')}</div></div>`}
-    else h=`<h2>Control listo</h2>${A.csalud==='Sí'?'<div class="al"><h3>Habla con tu médico</h3><p>No cambies el plan ni entrenes fuerte hasta aclarar lo que sentiste.</p></div>':''}`;
-    h+=`<div class="q"><h3>Manda tus respuestas</h3><p>1. Copia. 2. Abre WhatsApp. 3. Pega el texto y envíalo.</p><div class="ch"><button class="go" data-a="c">Copiar respuestas</button><a class="bt" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Aquí van mis respuestas:\n')}" target="_blank" rel="noopener">Abrir WhatsApp</a></div><p id="ok" class="er" aria-live="polite"></p><textarea id="tx" readonly aria-label="Tus respuestas">${es(resumen())}</textarea></div><nav><button data-a="b">Atrás</button><button data-a="x">Borrar todo</button></nav>`}
-  $('m').innerHTML=h}
-const arriba=()=>scrollTo(0,0),ir=n=>{cur=n;save();draw();arriba()};
-$('m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{q,v,t,a}=b.dataset;
-  if(q){if(t==='one')A[q]=A[q]===v?'':v;
-    if(t==='many'){let l=A[q]||[];const no=x=>/^(Ninguna|Ninguno|Nada|No sé todavía|Nunca lo intenté)$/.test(x);l=l.includes(v)?l.filter(x=>x!==v):no(v)?[v]:[...l.filter(x=>!no(x)),v];A[q]=l}
-    if(t==='food'){const o=A[q]||(A[q]={});o[v]=o[v]===1?-1:o[v]===-1?0:1;if(!o[v])delete o[v]}
-    if(['exp','dias','compromiso','come','resultado','fallas'].includes(q))delete A.forzado;
-    save();const y=scrollY;draw();scrollTo(0,y);[...document.querySelectorAll('[data-q]')].find(x=>x.dataset.q===q&&x.dataset.v===v)?.focus({preventScroll:true});return}
-  if(a==='n'){const m=vis(SE()[cur]).find(q=>(q.req||q.t==='num')&&!lleno(q));if(m&&!err){err=1;draw();$('q-'+m.id).scrollIntoView({block:'center'});return}err=0;ir(cur+1)}
-  if(a==='b'){err=0;ir(cur-1)}if(a==='ir'){err=1;cur=+b.dataset.i2;save();draw();$('q-'+b.dataset.id).scrollIntoView({block:'center'})}
-  if(a==='pf'){A.forzado=b.dataset.k;save();draw()}
-  if(a==='c'){const f=()=>{$('tx').select();let k=false;try{k=document.execCommand('copy')}catch{}$('ok').textContent=k?'Copiado. Ahora pégalo en WhatsApp.':'Mantén presionado el texto de abajo y cópialo.'};navigator.clipboard?navigator.clipboard.writeText(resumen()).then(()=>$('ok').textContent='Copiado. Ahora pégalo en WhatsApp.',f):f()}
-  if(a==='x'){if(b.dataset.s){A={};err=0;ir(0)}else{b.dataset.s=1;b.textContent='Toca otra vez para borrar'}}});
-$('m').addEventListener('input',e=>{const i=e.target.dataset.i;if(i){A[i]=e.target.value;save();barra()}});
-$('mo').onclick=()=>{modo=modo==='inicio'?'control':'inicio';err=0;ir(0)};
-draw();
+const $=i=>document.getElementById(i),K='gym-v2',es=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=v=>parseFloat(String(v??'').replace(',','.'));
+let A={},cur=-1,via='',tab=0,err=0,re='',tmr=0,W={};
+try{const d=JSON.parse(localStorage.getItem(K));if(d)({A,cur,via,W}=d)}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify({A,cur,via,W}))}catch{}};
+const Q=()=>(via==='gym'?GYM:CASA).filter(q=>!(q.id==='esfuerzo'&&(A.exp==='Todavía no empiezo'||A.rutina==='Solo cardio o clases'||A.rutina==='Nada todavía'))&&!(q.id==='avance'&&A.exp==='Todavía no empiezo'));
+const lb=()=>A.uni==='lb',RAN=()=>({edad:['Edad','años',14,85],est:['Estatura','cm',135,210],peso:['Peso',lb()?'lb':'kg',lb()?80:35,lb()?450:205]}),kg=()=>lb()?num(A.peso)*.4536:num(A.peso);
+const okn=k=>{const r=RAN()[k],n=num(A[k]);return n>=(k==='edad'?12:r[2])&&n<=r[3]};
+const listo=q=>({one:()=>!!A[q.id],dias:()=>!!A.dias&&!!A.dura,many:()=>(A[q.id]||[]).length>0,cuerpo:()=>!!A.sexo&&['edad','est','peso'].every(okn),salud:()=>(A.salud||[]).length>0&&(!pide()||!!(A.detalle||'').trim()),plato:()=>Object.keys(PLATO).every(g=>(A.plato?.[g]||[]).length)})[q.t]();
+const pide=()=>(A.salud||[]).some(x=>['Tomo medicamentos','Alergia a un alimento','Otra condición'].includes(x));
+const imc=()=>kg()/(num(A.est)/100)**2;
+function alto(){const o=(A.salud||[]).filter(x=>SALUD_ALTO.includes(x));if(num(A.edad)<18)o.push('Menor de 18 años');if(imc()<18.5)o.push('Peso bajo para tu estatura');return o}
+const rev=()=>[...(A.salud||[]).filter(x=>SALUD_REVISAR.includes(x)&&x!=='Alergia a un alimento'),...(num(A.edad)>=65?['65 años o más']:[])];
+function calc(){if(alto().length||!Q().every(listo))return null;
+ const p=kg(),h=num(A.est),b=10*p+6.25*h-5*num(A.edad)+(A.sexo==='Hombre'?5:-161),f=[1.3,1.4,1.55,1.7][S.dia.o.findIndex(o=>o[0]===A.dia)];
+ const D=via==='gym'?+A.dias:0,H={'45 min':.75,'1 hora':1,'Más de 1 hora':1.5}[A.dura]||0,g=b*f+(via==='gym'?4*p*H*D/7:p*.6);
+ let aj=METAS[A.meta];const flaco=aj<0&&imc()<20;if(flaco)aj=0;
+ const piso=Math.max(b,A.sexo==='Hombre'?1500:1200),k=Math.max(piso,g*(1+aj)),ref=25*(h/100)**2,pr=p>ref*1.2?ref+(p-ref)*.25:p,P=(via==='gym'?CONFIG.proteinaGym:CONFIG.proteinaCasa).map(x=>Math.round(x*pr/5)*5),G=Math.round(Math.max(CONFIG.grasa*pr,k*.2/9)/5)*5,r=x=>Math.round(x/10)*10,up=D&&D<7?k*.08:0;
+ return{g:r(g),k:r(k),P,G,C:Math.round((k-(P[0]+P[1])*2-G*9)/20)*5,si:r(k+up*(7-D)/7),no:r(Math.max(piso,k-up*D/7)),flaco}}
+const PERF=()=>via!=='gym'?['Arranque en casa','Tu cuerpo también es un gimnasio. Tres hábitos y a repetir.']:['Todavía no empiezo','Menos de 3 meses'].includes(A.exp)?['Primera carga','Técnica, constancia y comida suficiente. En ese orden.']:A.avance==='Estancado'||(A.fallas||[]).filter(x=>x!=='Ninguna').length>2?['Fuga detectada','Entrenas, pero algo te frena. Primero se tapa la fuga.']:A.nivel==='Sin excusas'?['Modo competencia','Todo se pesa, se anota y se corrige.']:['Buena base','Ya cumples. Ahora se afina.'];
+const fuga=()=>FALLAS.find(f=>(A.fallas||[]).includes(f[0]));
+function reps(t){const nv=['Todavía no empiezo','Menos de 3 meses'].includes(A.exp),m=t==='m';if(nv)return m?'2 × 8 a 12':'2 × 10 a 15';if(A.meta==='Ganar fuerza')return m?'4 × 4 a 6':'2 × 8 a 12';return m?'3 × 6 a 10':'3 × 10 a 15'}
+const lunes=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const HAB=()=>via==='gym'?['Entrené','Proteína','Dormí 7 h']:['Me moví','Proteína','Vegetales'];
+function control(){const a=num(A.c1),n=num(A.c2),d=num(A.c3);if(!(a>30&&n>30&&d>=3&&d<=120&&A.cc&&A.cs))return null;const p=(n-a)/d*7/a*100,m=METAS[A.meta];
+ if(Math.abs(n-a)/a>.2)return'Revisa los pesos: la diferencia es muy grande.';
+ if(A.cs==='Sí')return'No cambies nada. Primero habla con tu médico sobre lo que sentiste.';if(alto().length)return'Primero la aprobación de un profesional.';if(A.cc==='No')return'No toques las cantidades. Haz el menú más fácil y cumple dos semanas seguidas.';if(d<10)return'Es muy pronto. Espera a completar 2 semanas.';
+ if(m<0&&!calc()?.flaco)return p<-1?'Bajas demasiado rápido y puedes perder músculo. Suma de 100 a 200 kcal al día.':p>-.2?'Casi no bajas. Quita de 100 a 150 kcal de energía o grasa. La proteína no se toca.':'Vas en ritmo. No cambies nada.';
+ if(m>0)return p<.1?'No subes. Suma de 100 a 200 kcal, sobre todo de arroz, papa o pasta.':p>.5?'Subes muy rápido. Quita unas 100 kcal.':'Vas en ritmo. No cambies nada.';return Math.abs(p)>.5?'Tu peso se está moviendo. Ajusta unas 100 kcal en sentido contrario.':'Vas en ritmo. No cambies nada.'}
+function resumen(){const c=calc(),a=alto(),o=['CUESTIONARIO GYM, versión 2','CAMINO: '+(via==='gym'?'Gym, estricto':'Sin gym'),'PERFIL: '+PERF()[0],'ALTO, necesita aprobación profesional: '+(a.join(', ')||'nada marcado'),'REVISAR: '+(rev().join(', ')||'nada marcado'),''];
+ o.push(c?`NÚMEROS (estimados): gasto ${c.g} kcal, meta ${c.k} kcal${via==='gym'?` (entreno ${c.si}, descanso ${c.no})`:''}, proteína ${c.P.join(' a ')} g, grasa ${c.G} g, carbohidratos ${c.C} g${c.flaco?'. Peso ya bajo: sin recorte de calorías':''}`:'NÚMEROS: no se calcularon','');
+ o.push('Nombre: '+(A.nombre||'sin responder'),'Ciudad: '+(A.lugar||'sin responder'),`Cuerpo: ${A.sexo}, ${A.edad} años, ${A.est} cm, ${A.peso} ${lb()?'lb':'kg'}`);
+ Q().forEach(q=>{if(q.t==='one')o.push(q.l+' '+A[q.id]);if(q.t==='many')o.push(q.l+' '+(A[q.id]||[]).join(', '));if(q.t==='dias')o.push(`Días por semana: ${A.dias}, ${A.dura}`)});
+ o.push('Salud: '+(A.salud||[]).join(', ')+(pide()?'. Detalle: '+A.detalle:''));Object.keys(PLATO).forEach(g=>o.push(g+': '+(A.plato?.[g]||[]).join(', ')));o.push('No come: '+(A.nocome||'sin responder'),'Qué comió ayer: '+(A.ayer||'sin responder'),'Presupuesto por semana: '+(A.presu||'sin responder'),'Quién cocina: '+(A.cocina||'sin responder'));
+ const k=control();if(k)o.push('',`CONTROL: de ${A.c1} a ${A.c2} en ${A.c3} días. ${k}`);return o.join('\n')}
+
+function barra(){const n=cur<0?12:Q().length,f=cur<0?0:Math.min(cur,n);let h='<rect y="37" width="680" height="7" rx="3" fill="currentColor"/>';const c=['#a30f25','#1d4fa8','#f7c600','#1f7a4a'];
+ for(let i=0;i<n;i++){const j=i>>1,x=i%2?424+j*25:236-j*25,H=Math.max(30,74-j*6);h+=i<f?`<rect ${i===f-1?'class="d"':''} x="${x}" y="${40-H/2}" width="21" height="${H}" rx="5" fill="${c[j%4]}" stroke="#fff" stroke-width="2"/>`:`<rect x="${x}" y="${40-H/2}" width="21" height="${H}" rx="5" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 4"/>`}$('bar').innerHTML=h}
+function color(i){const g=COLOR[i%4];document.body.style.setProperty('--g',g);document.body.style.setProperty('--t',i%4?'#fff':'#161616');document.body.className=i%4?'k':'y'}
+const bot=(q,v,on,x='',a='o')=>`<button data-a="${a}" data-q="${q}" data-v="${es(v)}" aria-pressed="${!!on}">${x||es(v)}</button>`;
+const platoSvg=()=>{const n=g=>(A.plato?.[g]||[]).length?1:.15;return`<svg id="pl" viewBox="0 0 200 200" role="img" aria-label="Tu plato"><circle cx="100" cy="100" r="98" fill="#fff"/><path d="M100 100V14A86 86 0 0 0 100 186Z" fill="#1f7a4a" opacity="${n('Vegetales')}"/><path d="M100 100V14A86 86 0 0 1 186 100Z" fill="#a30f25" opacity="${n('Proteína')}"/><path d="M100 100H186A86 86 0 0 1 100 186Z" fill="#d99a00" opacity="${n('Energía')}"/><g fill="#fff" stroke="#161616" stroke-width="3" paint-order="stroke" font-family="Barlow" font-weight="600" font-size="13" text-anchor="middle"><text x="56" y="104">Vegetales</text><text x="138" y="70">Proteína</text><text x="137" y="140">Energía</text></g></svg>`};
+function cuerpoQ(q){const v=A[q.id];let h='';
+ if(q.t==='one')h=`<div class="op">${q.o.map(o=>bot(q.id,o[0],v===o[0],`<span>${es(o[0])}${o[1]?`<small>${es(o[1])}</small>`:''}</span>`)).join('')}</div>`;
+ if(q.t==='many')h=`<div class="op">${[...FALLAS.map(f=>f[0]),'Ninguna'].map(o=>bot(q.id,o,(v||[]).includes(o),'','m')).join('')}</div>`;
+ if(q.t==='dias')h=`<div class="di" style="grid-template-columns:repeat(6,1fr)">${[1,2,3,4,5,6].map(n=>bot('dias',n,A.dias==n,'','s')).join('')}</div><h3>¿Cuánto dura cada día?</h3><div class="op c">${['45 min','1 hora','Más de 1 hora'].map(o=>bot('dura',o,A.dura===o,'','s')).join('')}</div>`;
+ if(q.t==='cuerpo')h=`<div class="op c">${['Mujer','Hombre'].map(o=>bot('sexo',o,A.sexo===o,'','s')).join('')}</div>${Object.entries(RAN()).map(([k,[l,u,a,b]])=>`<div class="me"><label for="i-${k}">${l}, ${u}<input type="text" inputmode="decimal" autocomplete="off" id="i-${k}" data-i="${k}" placeholder="?" value="${es(A[k])}"></label><input type="range" id="r-${k}" data-r="${k}" aria-label="${l}" min="${a}" max="${b}" value="${num(A[k])||(k==='edad'?30:k==='est'?167:lb()?160:72)}"></div>`).join('')}<div class="op c">${[['kg','Peso en kilos'],['lb','Peso en libras']].map(([k,l])=>`<button data-a="u" data-v="${k}" aria-pressed="${(A.uni||'kg')===k}">${l}</button>`).join('')}</div>`;
+ if(q.t==='salud')h=`<div class="ch">${[...SALUD_ALTO,...SALUD_REVISAR,'Nada de esto'].map(o=>bot('salud',o,(v||[]).includes(o),'','m')).join('')}</div>${pide()?`<label for="i-detalle"><b>¿Cuál o cuáles?</b></label><input class="tx" id="i-detalle" data-i="detalle" value="${es(A.detalle)}">`:''}`;
+ if(q.t==='plato')h=platoSvg()+Object.entries(PLATO).map(([g,l])=>`<h3>${g}</h3><div class="ch">${l.map(o=>`<button data-a="p" data-g="${g}" data-v="${o}" aria-pressed="${(A.plato?.[g]||[]).includes(o)}">${o}</button>`).join('')}</div>`).join('')+`<label for="i-nocome"><b>¿Algo que no comes?</b></label><input class="tx" id="i-nocome" data-i="nocome" value="${es(A.nocome)}">`;
+ return h}
+const FALTA={dias:'Elige los días y cuánto dura cada uno.',many:'Toca al menos una.',cuerpo:'Falta algo, o un número no parece correcto.',salud:'Marca lo que tengas y escribe el detalle. Si no tienes nada, toca "Nada de esto".',plato:'Elige al menos uno de cada grupo.'};
+function draw(an){clearTimeout(tmr);const T=$('top'),M=$('m'),c=an?'pg':'';barra();
+ if(cur<0){color(0);T.innerHTML='<span></span>';M.innerHTML=`<div class="${c}"><h1>Carga la barra</h1><p style="font-size:21px;margin:12px 0 18px">Cada respuesta pone un disco. Al final te llevas tus números, tu plan y tu primera semana.</p><div class="op"><button class="ca" data-a="via" data-v="gym"><img src="gym.jpg" alt=""><span><b>Voy al gym</b>O quiero empezar. Estricto y medido.</span></button><button class="ca" data-a="via" data-v="casa"><img src="comida.jpg" alt=""><span><b>Sin gym</b>Comer mejor y moverme en casa.</span></button></div></div>`;return}
+ if(cur>=Q().length){const f=Q().findIndex(q=>!listo(q));if(f>=0){cur=f;barra()}}
+ const q=Q()[cur];if(q){color(cur);T.innerHTML=`<button class="lk" data-a="b">Atrás</button><b>${cur+1} de ${Q().length}</b>`;
+  M.innerHTML=`<div class="${c}">${re?`<p class="re">${es(re)}</p>`:''}<h2>${es(q.l)}</h2>${q.p?`<p style="margin-top:8px">${es(q.p)}</p>`:''}${cuerpoQ(q)}${err?`<p class="er" role="alert">${FALTA[q.t]||''}</p>`:''}${q.t==='one'?'':`<nav><button class="go" data-a="n">${cur===Q().length-1?'Ver mi plan':'Listo'}</button></nav>`}</div>`;return}
+ color(0);T.innerHTML='<button class="lk" data-a="b">Cambiar respuestas</button><button class="lk" data-a="x">Empezar de nuevo</button>';
+ const a=alto(),v=rev(),k=calc(),P=PERF(),F=fuga(),g=via==='gym',ta=['Mi plan',g?'Rutina':'En casa','Mi semana','Enviar'];let h=`<div class="${c}"><h1>${P[0]}</h1><p style="font-size:20px;margin-top:10px">${P[1]}</p>`;
+ if(a.length)h+=`<div class="b al"><h3>Alto. Primero, un profesional</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul><p>No te doy números ni rutina hasta que un médico o nutricionista lo apruebe. Puedes enviar tus respuestas igual.</p>${a.some(x=>/pecho|Desmayos/.test(x))?'<p><b>Deja el ejercicio fuerte hasta que te revisen. Si te pasa ahora, ve a emergencias.</b></p>':''}</div>${enviar()}`;
+ else{if(v.length)h+=`<div class="b al"><h3>Antes de empezar</h3><p>Enséñale este plan a tu médico, por: ${v.join(', ').toLowerCase()}.</p></div>`;
+  h+=`<div class="ta">${ta.map((x,i)=>`<button data-a="t" data-v="${i}" aria-pressed="${tab===i}">${x}</button>`).join('')}</div>`;
+  if(tab===0){h+=`<div class="b"><h3>Tus números diarios</h3><div class="nu"><div><div class="n">${k.P[0]} a ${k.P[1]} g</div><span>de proteína</span></div><div><div class="n">${Math.round(k.P[0]/4/5)*5} g</div><span>por comida, 4 veces al día</span></div>${g?`<div><div class="n">${k.si}</div><span>kcal el día que entrenas</span></div><div><div class="n">${k.no}</div><span>kcal el día de descanso</span></div>`:`<div><div class="n">½ plato</div><span>de vegetales, almuerzo y cena</span></div><div><div class="n">2 litros</div><span>de agua, si tu médico no te dijo otra cosa</span></div>`}</div><p style="margin-top:14px">${k.flaco?'Tu peso ya es bajo para tu estatura. Por eso no hay recorte de comida.':'Es un punto de partida. A las 2 semanas se corrige con tus resultados.'}</p></div>`;
+   h+=`<div class="b"><h3>${F?'Tu fuga número 1':'Sin fugas grandes'}</h3><p>${F?`<b>${F[0]}.</b> ${F[1]}`:'Sostén lo que haces y mide cada semana.'}</p>${g&&A.esfuerzo==='4 o más'?'<p><b>Y en el gym:</b> te sobran repeticiones. Termina cada serie cuando te queden de 1 a 3.</p>':''}</div>`;
+   h+=`<div class="b"><h3>Tu plato base</h3><p><b>${A.plato.Proteína[0]}</b> con <b>${A.plato.Energía[0].toLowerCase()}</b> y <b>${A.plato.Vegetales[0].toLowerCase()}</b>.${A.plato.Proteína[1]||A.plato.Energía[1]?` Mañana, ${(A.plato.Proteína[1]||A.plato.Proteína[0]).toLowerCase()} con ${(A.plato.Energía[1]||A.plato.Energía[0]).toLowerCase()}.`:''}</p>${g?`<p><b>Antes de entrenar:</b> ${HORAS[A.hora][0]}</p><p><b>Después:</b> ${HORAS[A.hora][1]}</p>`:''}</div>`}
+  if(tab===1){const les=(A.salud||[]).includes('Lesión o cirugía reciente');h+=les?`<div class="b"><h3>Rutina en pausa</h3><p>Marcaste una lesión o cirugía. Pide a tu médico o fisioterapeuta los ejercicios que sí puedes hacer.</p></div>`:g?SEM[A.dias].map((s,i)=>`<div class="b"><h3>Día ${i+1}: ${s}</h3>${SES[s].map(x=>`<div class="ej"><span>${x.slice(2)}</span><b>${reps(x[0])}</b></div>`).join('')}</div>`).join('')+`<div class="b"><h3>Reglas estrictas</h3><ol><li>Calienta con 2 series ligeras del primer ejercicio.</li><li>Termina cada serie cuando te queden de 1 a 3 repeticiones buenas.</li><li>Descansa 2 minutos en los principales y 1 en el resto.</li><li>Anota peso y repeticiones de cada serie.</li><li>Cuando llegues al máximo de repeticiones en todas las series, sube el peso lo mínimo posible.</li><li>No cambies la rutina en 8 semanas.</li></ol><p>Si algo duele, para y cambia ese ejercicio. Pide que te corrijan la técnica. No aguantes el aire.</p></div>`:`<div class="b"><h3>${A.tiempo}</h3>${ENCASA.map(x=>`<div class="ej"><span>${x}</span><b>${/Plancha/.test(x)?'':'10 veces'}</b></div>`).join('')}<p style="margin-top:12px">Da vueltas hasta completar tu tiempo, descansando 1 minuto entre cada una. Cada semana, suma 1 repetición. Los otros días, camina.</p></div>`}
+  if(tab===2){const w=lunes(),d=W[w]||{},H=HAB(),n=Object.keys(d).length,mt=g?+A.dias+14:14;h+=`<div class="b"><h3>Mi semana</h3><p>Toca lo que cumpliste. Se guarda en este teléfono y vuelve a cero cada lunes.</p><div class="se"><div></div>${['L','M','M','J','V','S','D'].map(x=>`<div>${x}</div>`).join('')}${H.map((x,i)=>`<div class="l">${x}</div>${[0,1,2,3,4,5,6].map(j=>`<button data-a="w" data-v="${i}-${j}" aria-label="${x}, día ${j+1}" aria-pressed="${!!d[i+'-'+j]}"></button>`).join('')}`).join('')}</div><p style="margin-top:14px"><b>${n} marcas.</b> ${n>=mt?'Semana cumplida.':'Meta: '+mt+' o más.'}</p></div>
+   <div class="b"><h3>Control de 2 semanas</h3><p>Pésate al despertar. Usa la misma unidad en los dos pesos.</p>${[['c1','Peso al empezar'],['c2','Peso de hoy'],['c3','Días que pasaron']].map(([i,l])=>`<label for="i-${i}"><b>${l}</b></label><input class="tx" style="background:#ecebe4" id="i-${i}" data-i="${i}" inputmode="decimal" value="${es(A[i])}">`).join('')}<b>¿Cumpliste casi todo?</b><div class="op c" style="margin:8px 0">${['Sí','No'].map(o=>bot('cc',o,A.cc===o,'','s')).join('')}</div><b>¿Mareos, medicina nueva o algo raro?</b><div class="op c" style="margin:8px 0">${['No','Sí'].map(o=>bot('cs',o,A.cs===o,'','s')).join('')}</div><p id="co" aria-live="polite" style="font-size:20px;font-weight:600">${control()||'Completa todo para ver qué ajustar.'}</p></div>`}
+  if(tab===3)h+=enviar();
+  if(tab<2&&g)h+=`<details class="b"><summary><b>De dónde sale esto</b></summary><p style="margin-top:10px">Pasar de 1,6 g de proteína por kilo no dio más músculo en <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">49 estudios</a>. Más series por semana se asocian con más músculo en <a href="https://pubmed.ncbi.nlm.nih.gov/27433992/">15 estudios</a>. Las calorías salen de la fórmula Mifflin-St Jeor y son un estimado. Es una guía general, no una consulta.</p></details>`}
+ M.innerHTML=h+'<p style="padding:6px 0 40px;font-size:15px">Guía general para adultos sanos. No sustituye a un médico ni a un nutricionista.</p></div>'}
+function enviar(){return`<div class="b"><h3>Pide tu menú completo</h3><p>Si quieres el menú hecho a tu medida, completa esto y envíalo.</p>${[['nombre','¿Cómo te llamas?'],['lugar','¿En qué ciudad y país vives?']].map(([i,l])=>`<label for="i-${i}"><b>${l}</b></label><input class="tx" style="background:#ecebe4" id="i-${i}" data-i="${i}" value="${es(A[i])}">`).join('')}<b>¿Quién cocina?</b><div class="ch gr">${COCINA.map(o=>bot('cocina',o,A.cocina===o,'','s')).join('')}</div><label for="i-ayer"><b>¿Qué comiste ayer?</b></label><textarea class="tx" style="background:#ecebe4" id="i-ayer" data-i="ayer">${es(A.ayer)}</textarea><label for="i-presu"><b>¿Cuánto gastas en comida por semana?</b></label><input class="tx" style="background:#ecebe4" id="i-presu" data-i="presu" value="${es(A.presu)}"><p>Copia, abre WhatsApp, pega y envía. Incluye lo que marcaste de salud.</p><button class="go" data-a="c">Copiar mis respuestas</button><a class="bt" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Aquí van mis respuestas:\n')}" target="_blank" rel="noopener">Abrir WhatsApp</a><p id="ok" aria-live="polite" style="font-weight:600;margin-top:10px"></p><textarea class="tx" style="background:#ecebe4;font-size:14px" id="tx" readonly aria-label="Tus respuestas">${es(resumen())}</textarea></div>`}
+const ir=(n,r='')=>{cur=n;re=r;err=0;save();draw(1);scrollTo(0,0)},vib=()=>{try{navigator.vibrate?.(12)}catch{}};
+const quieto=(b)=>{const y=scrollY,k=['a','q','g','v'].map(x=>b.dataset[x]);save();draw();scrollTo(0,y);[...document.querySelectorAll('button')].find(x=>['a','q','g','v'].every((z,i)=>x.dataset[z]===k[i]))?.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{a,q,v,g}=b.dataset;
+ if(a==='via'){if(via!==v){via=v;A={}}tab=0;ir(0)}
+ if(a==='o'){if(tmr)return;vib();A[q]=v;save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const o=Q()[cur].o.find(o=>o[0]===v);tmr=setTimeout(()=>{tmr=0;ir(cur+1,o[2]||'')},260)}
+ if(a==='s'){vib();A[q]=v;quieto(b)}
+ if(a==='m'){vib();let l=A[q]||[];const no=/^(Ninguna|Nada de esto)$/;l=l.includes(v)?l.filter(x=>x!==v):no.test(v)?[v]:[...l.filter(x=>!no.test(x)),v];A[q]=l;err=0;quieto(b)}
+ if(a==='p'){vib();const o=A.plato||(A.plato={}),l=o[g]||[];o[g]=l.includes(v)?l.filter(x=>x!==v):[...l,v];err=0;quieto(b)}
+ if(a==='u'){if((A.uni||'kg')!==v){const p=num(A.peso);A.uni=v;if(p)A.peso=String(Math.round(v==='lb'?p/.4536:p*.4536))}quieto(b)}
+ if(a==='n'){if(listo(Q()[cur])){vib();ir(cur+1)}else{err=1;draw();document.querySelector('.er').scrollIntoView({block:'center'})}}
+ if(a==='b'){tmr=0;ir(cur>=Q().length?0:cur-1)}
+ if(a==='t'){tab=+v;quieto(b)}
+ if(a==='w'){vib();const w=lunes(),d=W[w]||(W[w]={});d[v]?delete d[v]:d[v]=1;quieto(b)}
+ if(a==='x'){if(b.dataset.s){A={};via='';tab=0;ir(-1)}else{b.dataset.s=1;b.textContent='Toca otra vez para borrar'}}
+ if(a==='c'){const f=()=>{$('tx').select();let k=false;try{k=document.execCommand('copy')}catch{}$('ok').textContent=k?'Copiado. Pégalo en WhatsApp.':'Mantén presionado el texto de abajo y cópialo.'};navigator.clipboard?navigator.clipboard.writeText(resumen()).then(()=>$('ok').textContent='Copiado. Pégalo en WhatsApp.',f):f()}});
+document.addEventListener('input',e=>{const{i,r}=e.target.dataset;if(r){A[r]=e.target.value;$('i-'+r).value=e.target.value}else if(i){A[i]=e.target.value;const x=$('r-'+i);if(x&&num(A[i]))x.value=num(A[i])}else return;save();if($('tx'))$('tx').value=resumen();if($('co'))$('co').textContent=control()||'Completa todo para ver qué ajustar.'});
+if(cur>=0&&!via)cur=-1;draw();
 </script></body></html>
